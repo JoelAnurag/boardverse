@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111315" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BoardVerse" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>BoardVerse — Classic Board Games Collection</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btn-home" class="btn-icon home-btn hidden" title="Back to Games Hub" aria-label="Back to Games Hub">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+        <span class="hide-sm">Games</span>
+      </button>
+      <div class="brand" id="brand-logo" role="button" tabindex="0" title="Go to Games Hub">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <rect x="2" y="2" width="28" height="28" rx="6" fill="#2c2118" stroke="#e2b45a" stroke-width="2"/>
+            <rect x="5" y="5" width="11" height="11" rx="2" fill="#e2b45a"/>
+            <rect x="16" y="16" width="11" height="11" rx="2" fill="#e2b45a"/>
+            <circle cx="21.5" cy="10.5" r="3.6" fill="#d94f4f"/>
+            <circle cx="10.5" cy="21.5" r="3.6" fill="#46a77c"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">BoardVerse</span>
+          <span id="topbar-subtitle" class="brand-sub">Classic Tabletop Collection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div id="turn-banner" class="turn-banner hidden" aria-live="polite">
+        <span id="turn-dot" class="turn-dot"></span>
+        <span id="turn-text">White's Turn</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-install" class="btn-icon hidden" title="Install BoardVerse App" aria-label="Install App">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="hide-sm">Install</span>
+      </button>
+      <button id="btn-rules" class="btn-icon hidden" title="Game Rules" aria-label="Game Rules">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span class="hide-sm">Rules</span>
+      </button>
+      <button id="btn-sound" class="btn-icon" title="Toggle Sound" aria-label="Toggle Sound">
+        <svg id="icon-sound-on" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="icon-sound-off" class="hidden" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-shell">
+    <!-- HUB VIEW -->
+    <section id="hub-view" class="hub-view">
+      <div class="hub-hero">
+        <div class="hero-badge">4 Classic Games • AI &amp; Local Multiplayer</div>
+        <h1>Pick your board.<br />Play your way.</h1>
+        <p>Four timeless tabletop games crafted with complete rules, smart AI opponents, animated moves, and tactile audio — ready to play right in your browser.</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Chess Card -->
+        <article class="game-card" data-game="chess" tabindex="0" role="button" aria-label="Play Chess">
+          <div class="game-card-art art-chess">
+            <svg viewBox="0 0 180 120" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3c2a1e"/>
+                  <stop offset="100%" stop-color="#1f150f"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="120" fill="url(#cg1)"/>
+              <g transform="translate(30, 8)">
+                <rect x="0" y="0" width="120" height="104" rx="6" fill="#2b1d14" stroke="#d5a858" stroke-width="2"/>
+                <g transform="translate(10, 7)">
+                  <rect x="0" y="0" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="25" y="0" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="50" y="0" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="75" y="0" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="0" y="22.5" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="25" y="22.5" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="50" y="22.5" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="75" y="22.5" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="0" y="45" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="25" y="45" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="50" y="45" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="75" y="45" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="0" y="67.5" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="25" y="67.5" width="25" height="22.5" fill="#f0d9b5"/>
+                  <rect x="50" y="67.5" width="25" height="22.5" fill="#a87447"/>
+                  <rect x="75" y="67.5" width="25" height="22.5" fill="#f0d9b5"/>
+                </g>
+                <!-- King silhouette -->
+                <g transform="translate(46, 22)" fill="#fff8e7" stroke="#2a1c12" stroke-width="2">
+                  <path d="M14 2v7M10.5 5.5h7" stroke="#fff8e7" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M7 14c0-3 3-5 7-5s7 2 7 5l-2 10H9L7 14z"/>
+                  <rect x="6" y="24" width="16" height="4" rx="1.5"/>
+                  <rect x="4" y="28" width="20" height="4.5" rx="2"/>
+                </g>
+                <!-- Knight silhouette -->
+                <g transform="translate(72, 46)" fill="#1d1b22" stroke="#f0d9b5" stroke-width="1.3">
+                  <path d="M6 27h16v3H6zM8 23h12l1 4H7z"/>
+                  <path d="M9 23c0-5 2-9 2-12-2 0-4 2-5 1-1-1 0-4 2-6 2-2 4-4 6-4l1-2 2 2c3 0 6 4 6 9 0 5-2 8-2 12H9z"/>
+                </g>
+              </g>
+            </svg>
+            <span class="card-tag">2 Players • AI</span>
+          </div>
+          <div class="game-card-body">
+            <div class="game-card-title-row">
+              <h2>Chess</h2>
+              <span class="stat-pill" id="stat-chess">0 played</span>
+            </div>
+            <p>Full classic rules with castling, en passant, promotion, checkmate detection, undo, and 3 AI levels.</p>
+            <div class="game-card-footer">
+              <span class="meta-text">Strategy • 8×8</span>
+              <span class="play-cta">Play →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Checkers Card -->
+        <article class="game-card" data-game="checkers" tabindex="0" role="button" aria-label="Play Checkers">
+          <div class="game-card-art art-checkers">
+            <svg viewBox="0 0 180 120" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3a2320"/>
+                  <stop offset="100%" stop-color="#191010"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="120" fill="url(#cg2)"/>
+              <g transform="translate(30, 8)">
+                <rect x="0" y="0" width="120" height="104" rx="6" fill="#2d1a17" stroke="#d5a858" stroke-width="2"/>
+                <g transform="translate(10, 7)">
+                  <rect x="0" y="0" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="25" y="0" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="50" y="0" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="75" y="0" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="0" y="22.5" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="25" y="22.5" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="50" y="22.5" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="75" y="22.5" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="0" y="45" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="25" y="45" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="50" y="45" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="75" y="45" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="0" y="67.5" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="25" y="67.5" width="25" height="22.5" fill="#f3e0c2"/>
+                  <rect x="50" y="67.5" width="25" height="22.5" fill="#6b342e"/>
+                  <rect x="75" y="67.5" width="25" height="22.5" fill="#f3e0c2"/>
+                  <!-- Red piece -->
+                  <circle cx="37.5" cy="56.25" r="8.5" fill="#d9423a" stroke="#fff3e0" stroke-width="1.5"/>
+                  <circle cx="37.5" cy="56.25" r="5" fill="none" stroke="#ff9f94" stroke-width="1"/>
+                  <!-- Crowned Dark King -->
+                  <circle cx="62.5" cy="33.75" r="8.5" fill="#23242b" stroke="#e5b856" stroke-width="1.8"/>
+                  <path d="M58 36l1.2-5 3.3 2.5 3.3-2.5 1.2 5z" fill="#f2c96b"/>
+                  <!-- Jump arc -->
+                  <path d="M37 46 Q 55 18 82 14" fill="none" stroke="#ffd166" stroke-width="2" stroke-dasharray="3 3"/>
+                  <circle cx="87.5" cy="11.25" r="4" fill="#ffd166"/>
+                </g>
+              </g>
+            </svg>
+            <span class="card-tag">2 Players • AI</span>
+          </div>
+          <div class="game-card-body">
+            <div class="game-card-title-row">
+              <h2>Checkers</h2>
+              <span class="stat-pill" id="stat-checkers">0 played</span>
+            </div>
+            <p>Fast-paced 8×8 draughts with forced captures, multi-jump chains, crowned kings, undo, and alpha-beta AI.</p>
+            <div class="game-card-footer">
+              <span class="meta-text">Tactics • 8×8</span>
+              <span class="play-cta">Play →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ludo Card -->
+        <article class="game-card" data-game="ludo" tabindex="0" role="button" aria-label="Play Ludo">
+          <div class="game-card-art art-ludo">
+            <svg viewBox="0 0 180 120" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#19343b"/>
+                  <stop offset="100%" stop-color="#0e1e24"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="120" fill="url(#cg3)"/>
+              <g transform="translate(38, 8)">
+                <rect x="0" y="0" width="104" height="104" rx="8" fill="#fffaf0" stroke="#e2b45a" stroke-width="2.5"/>
+                <rect x="4" y="4" width="38" height="38" rx="4" fill="#e04f4f"/>
+                <rect x="62" y="4" width="38" height="38" rx="4" fill="#2ea86f"/>
+                <rect x="4" y="62" width="38" height="38" rx="4" fill="#3a86e8"/>
+                <rect x="62" y="62" width="38" height="38" rx="4" fill="#eab308"/>
+                <rect x="11" y="11" width="24" height="24" rx="3" fill="#fff"/>
+                <rect x="69" y="11" width="24" height="24" rx="3" fill="#fff"/>
+                <rect x="11" y="69" width="24" height="24" rx="3" fill="#fff"/>
+                <rect x="69" y="69" width="24" height="24" rx="3" fill="#fff"/>
+                <circle cx="18" cy="18" r="3.5" fill="#e04f4f"/><circle cx="28" cy="28" r="3.5" fill="#e04f4f"/>
+                <circle cx="76" cy="18" r="3.5" fill="#2ea86f"/><circle cx="86" cy="28" r="3.5" fill="#2ea86f"/>
+                <circle cx="18" cy="76" r="3.5" fill="#3a86e8"/><circle cx="28" cy="86" r="3.5" fill="#3a86e8"/>
+                <circle cx="76" cy="76" r="3.5" fill="#eab308"/><circle cx="86" cy="86" r="3.5" fill="#eab308"/>
+                <!-- Center home triangles -->
+                <polygon points="42,42 62,42 52,52" fill="#2ea86f"/>
+                <polygon points="62,42 62,62 52,52" fill="#eab308"/>
+                <polygon points="62,62 42,62 52,52" fill="#3a86e8"/>
+                <polygon points="42,62 42,42 52,52" fill="#e04f4f"/>
+                <!-- Mini die -->
+                <g transform="translate(88, 70) rotate(12)">
+                  <rect x="0" y="0" width="24" height="24" rx="5" fill="#fff" stroke="#2c2118" stroke-width="1.5"/>
+                  <circle cx="6.5" cy="6.5" r="2.1" fill="#2c2118"/>
+                  <circle cx="17.5" cy="6.5" r="2.1" fill="#2c2118"/>
+                  <circle cx="12" cy="12" r="2.1" fill="#2c2118"/>
+                  <circle cx="6.5" cy="17.5" r="2.1" fill="#2c2118"/>
+                  <circle cx="17.5" cy="17.5" r="2.1" fill="#2c2118"/>
+                </g>
+              </g>
+            </svg>
+            <span class="card-tag">2–4 Players • Bots</span>
+          </div>
+          <div class="game-card-body">
+            <div class="game-card-title-row">
+              <h2>Ludo</h2>
+              <span class="stat-pill" id="stat-ludo">0 played</span>
+            </div>
+            <p>Roll 6s to deploy tokens, capture rivals, protect pieces on safe stars, and race all four tokens home.</p>
+            <div class="game-card-footer">
+              <span class="meta-text">Party • Dice</span>
+              <span class="play-cta">Play →</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Snakes & Ladders Card -->
+        <article class="game-card" data-game="snakes" tabindex="0" role="button" aria-label="Play Snakes and Ladders">
+          <div class="game-card-art art-snakes">
+            <svg viewBox="0 0 180 120" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="cg4" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1c3829"/>
+                  <stop offset="100%" stop-color="#0f2018"/>
+                </linearGradient>
+              </defs>
+              <rect width="180" height="120" fill="url(#cg4)"/>
+              <g transform="translate(30, 8)">
+                <rect x="0" y="0" width="120" height="104" rx="8" fill="#fef7e5" stroke="#d5a858" stroke-width="2.5"/>
+                <g transform="translate(8, 7)">
+                  <rect x="0" y="0" width="26" height="22.5" fill="#fde68a"/>
+                  <rect x="26" y="0" width="26" height="22.5" fill="#bbf7d0"/>
+                  <rect x="52" y="0" width="26" height="22.5" fill="#bae6fd"/>
+                  <rect x="78" y="0" width="26" height="22.5" fill="#fecaca"/>
+                  <rect x="0" y="22.5" width="26" height="22.5" fill="#ddd6fe"/>
+                  <rect x="26" y="22.5" width="26" height="22.5" fill="#fde68a"/>
+                  <rect x="52" y="22.5" width="26" height="22.5" fill="#bbf7d0"/>
+                  <rect x="78" y="22.5" width="26" height="22.5" fill="#bae6fd"/>
+                  <rect x="0" y="45" width="26" height="22.5" fill="#fecaca"/>
+                  <rect x="26" y="45" width="26" height="22.5" fill="#ddd6fe"/>
+                  <rect x="52" y="45" width="26" height="22.5" fill="#fde68a"/>
+                  <rect x="78" y="45" width="26" height="22.5" fill="#bbf7d0"/>
+                  <rect x="0" y="67.5" width="26" height="22.5" fill="#bae6fd"/>
+                  <rect x="26" y="67.5" width="26" height="22.5" fill="#fecaca"/>
+                  <rect x="52" y="67.5" width="26" height="22.5" fill="#ddd6fe"/>
+                  <rect x="78" y="67.5" width="26" height="22.5" fill="#fde68a"/>
+                  <!-- Ladder -->
+                  <g stroke="#8c4f1e" stroke-width="3.2" stroke-linecap="round">
+                    <line x1="18" y1="80" x2="40" y2="16"/>
+                    <line x1="30" y1="84" x2="52" y2="20"/>
+                    <line x1="21" y1="70" x2="33" y2="74" stroke-width="2.2"/>
+                    <line x1="26" y1="56" x2="38" y2="60" stroke-width="2.2"/>
+                    <line x1="31" y1="42" x2="43" y2="46" stroke-width="2.2"/>
+                    <line x1="36" y1="28" x2="48" y2="32" stroke-width="2.2"/>
+                  </g>
+                  <!-- Snake -->
+                  <path d="M84 14 C 102 28, 60 44, 88 58 C 108 68, 68 78, 76 86" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M84 14 C 102 28, 60 44, 88 58 C 108 68, 68 78, 76 86" fill="none" stroke="#86efac" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/>
+                  <circle cx="82" cy="13" r="6" fill="#15803d"/>
+                  <circle cx="80" cy="11.5" r="1.4" fill="#fff"/>
+                  <circle cx="84.5" cy="12" r="1.4" fill="#fff"/>
+                </g>
+              </g>
+            </svg>
+            <span class="card-tag">2–4 Players • Bots</span>
+          </div>
+          <div class="game-card-body">
+            <div class="game-card-title-row">
+              <h2>Snakes &amp; Ladders</h2>
+              <span class="stat-pill" id="stat-snakes">0 played</span>
+            </div>
+            <p>Climb towering ladders, dodge sneaky serpents, hop square-by-square, and land squarely on 100 to win.</p>
+            <div class="game-card-footer">
+              <span class="meta-text">Family • 10×10</span>
+              <span class="play-cta">Play →</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hub-stats-bar">
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="total-played">0</span>
+          <span class="hub-stat-label">Games Played</span>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-value" id="total-wins">0</span>
+          <span class="hub-stat-label">Victories Recorded</span>
+        </div>
+        <div class="hub-stat">
+          <span class="hub-stat-value">4</span>
+          <span class="hub-stat-label">Classic Modes</span>
+        </div>
+        <div class="hub-stat">
+          <button id="btn-reset-stats" class="btn-ghost btn-sm">Reset Stats</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAME VIEW -->
+    <section id="game-view" class="game-view hidden">
+      <div class="game-layout">
+        <div class="board-stage">
+          <div id="board-mount" class="board-mount"></div>
+          <div id="status-toast" class="status-toast" aria-live="polite"></div>
+        </div>
+        <aside id="side-panel" class="side-panel"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Generic Modal (Rules / Promotion / Victory) -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Title</h3>
+        <button id="modal-close" class="btn-icon btn-sm" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Game scripts (classic order so everything works over both file:// and http://) -->
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/chess.js"></script>
+  <script src="js/checkers.js"></script>
+  <script src="js/ludo.js"></script>
+  <script src="js/snakes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

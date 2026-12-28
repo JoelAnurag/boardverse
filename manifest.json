@@ -1,0 +1,26 @@
+{
+  "name": "BoardVerse — Classic Board Games",
+  "short_name": "BoardVerse",
+  "description": "Four classic tabletop games — Chess, Checkers, Ludo, and Snakes & Ladders — playable offline with AI and local multiplayer.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111315",
+  "theme_color": "#111315",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
